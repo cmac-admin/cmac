@@ -163,6 +163,7 @@ export default async function GetInvolvedPage() {
     { label: "Membership", href: "#membership" },
     { label: "Donate", href: "#direct-donate" },
     { label: "Volunteer", href: "#volunteer" },
+    { label: "Order Fundraiser", href: "/order-here" },
   ];
 
   return (
