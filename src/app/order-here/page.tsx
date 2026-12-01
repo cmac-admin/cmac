@@ -10,18 +10,27 @@ import {
 function OrderButton({
   href,
   label,
+  opensSoon = false,
 }: {
   href: string | null;
   label: string;
+  opensSoon?: boolean;
 }) {
-  if (!href) {
+  if (opensSoon || !href) {
     return (
       <button
         type="button"
         className="order-button order-button--disabled"
         disabled
       >
-        {label} – Coming Soon
+        {opensSoon ? (
+          <>
+            <span>{label}</span>
+            <small>Opens soon</small>
+          </>
+        ) : (
+          `${label} – Coming Soon`
+        )}
       </button>
     );
   }
@@ -88,7 +97,7 @@ export default function OrderHerePage() {
               </h3>
               <div className="order-buttons">
                 <OrderButton href={school.flowersUrl} label="Concert Flowers" />
-                <OrderButton href={school.ornamentsUrl} label="Drama Ornaments" />
+                <OrderButton href={school.ornamentsUrl} label="Drama Ornaments" opensSoon />
               </div>
             </article>
           ))}

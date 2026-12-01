@@ -1782,6 +1782,10 @@ a {
   gap: 0.7rem;
 }
 
+.get-involved-page .get-involved-page-nav__link-group {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 10rem), 1fr));
+}
+
 .scholarship-picker {
   max-width: 52rem;
   margin: 1.2rem auto 0;
@@ -4456,11 +4460,12 @@ section[id],
   border: none;
 }
 
-.order-button:hover {
+.order-button:not(:disabled):hover {
   background: #1a436e;
 }
 
 .order-button--disabled {
+  flex-direction: column;
   opacity: 0.45;
   cursor: not-allowed;
 }
