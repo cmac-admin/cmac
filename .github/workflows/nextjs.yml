@@ -30,9 +30,17 @@ jobs:
     runs-on: ubuntu-latest
     env:
       NEXT_PUBLIC_CONTACT_FORM_ENDPOINT: https://formspree.io/f/mppzjqjo
+      # Change to "full" when the complete website is approved.
+      SITE_MODE: coming-soon
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+      - name: Validate site mode
+        run: |
+          if [ "$SITE_MODE" != "coming-soon" ] && [ "$SITE_MODE" != "full" ]; then
+            echo "Invalid SITE_MODE: $SITE_MODE"
+            exit 1
+          fi
       - name: Detect package manager
         id: detect-package-manager
         run: |
@@ -69,10 +77,17 @@ jobs:
         run: ${{ steps.detect-package-manager.outputs.manager }} ${{ steps.detect-package-manager.outputs.command }}
       - name: Build with Next.js
         run: ${{ steps.detect-package-manager.outputs.runner }} next build
+      - name: Prepare coming-soon deployment
+        if: env.SITE_MODE == 'coming-soon'
+        run: |
+          mkdir holding-out
+          cp public/coming-soon/index.html holding-out/index.html
+          cp public/cmac-logo.png public/cmac-favicon.png holding-out/
+          cp public/homepage-band.webp public/drama-stage.jpg public/homepage-art.webp public/homepage-orchestra.webp public/homepage-chorus.webp holding-out/
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:
-          path: ./out
+          path: ${{ env.SITE_MODE == 'coming-soon' && './holding-out' || './out' }}
 
   # Deployment job
   deploy:
