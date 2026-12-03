@@ -96,7 +96,16 @@ export default function OrderHerePage() {
                 {school.name}
               </h3>
               <div className="order-buttons">
-                <OrderButton href={school.flowersUrl} label="Concert Flowers" />
+                <OrderButton
+                  href={school.flowersUrl}
+                  label={school.flowersGroup2Url ? "Concert Flowers - Group 1" : "Concert Flowers"}
+                />
+                {school.flowersGroup2Url && (
+                  <OrderButton
+                    href={school.flowersGroup2Url}
+                    label="Concert Flowers - Group 2"
+                  />
+                )}
                 <OrderButton href={school.ornamentsUrl} label="Drama Ornaments" opensSoon />
               </div>
             </article>

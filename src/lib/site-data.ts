@@ -2,6 +2,7 @@ export type OrderSchool = {
   name: string;
   longTitle?: boolean;
   flowersUrl: string | null;
+  flowersGroup2Url?: string | null;
   ornamentsUrl: string | null;
 };
 
@@ -53,14 +54,14 @@ export const DEFAULT_ORDER_SCHOOLS: OrderSchool[] = [
   {
     name: "Boyle Road Elementary",
     flowersUrl:
-      "https://docs.google.com/forms/d/1YsDkxsU_gSQcA9dzSqhD_sSUD2EA2SHb-apKFiBy9Pg/viewform",
+      "https://docs.google.com/forms/d/e/1FAIpQLSeHibFpEPztT17V9QGhmFdmxnvATJ6dQUlvX3uForbpTOm0UA/viewform?usp=header",
     ornamentsUrl:
       "https://docs.google.com/forms/d/1S6hiq3XedpE0MTFhJ-_kJ7e9OarZ-OXNpdme_x7Hjh0",
   },
   {
     name: "Terryville Road Elementary",
     flowersUrl:
-      "https://docs.google.com/forms/d/13hbjvcSC3SRRVlUGRtyJj-0SrrOM8hPZaoZ6ON5_IY0",
+      "https://docs.google.com/forms/d/1H6_VyFBRFwJPhl8aViZMzCQ7l3hoIUIge2ZBoRezhrw/viewform",
     ornamentsUrl:
       "https://docs.google.com/forms/d/1IeQC2bPE2to2BX9rShk9YN-3-YrhQ_hsRe9Uq8Hqtbo",
   },
@@ -68,14 +69,16 @@ export const DEFAULT_ORDER_SCHOOLS: OrderSchool[] = [
     name: "JFK Middle School",
     longTitle: true,
     flowersUrl:
-      "https://docs.google.com/forms/d/1l1wG1x3L_vtdf3DDRrFdcLWVhRiVYNiBPiLio11opok",
+      "https://docs.google.com/forms/d/e/1FAIpQLSdUSvmDtm5ZLJKFMlJW9U5GAlYj-yoNOyLH2k7TyShPsjS7fA/viewform?usp=header",
+    flowersGroup2Url:
+      "https://docs.google.com/forms/d/e/1FAIpQLSeDQ9vb9H0M4JV5J2TkketFIU8SbV9wsmgE_UOnd5-nKBKXXg/viewform?usp=sharing&ouid=114709308279798072405",
     ornamentsUrl:
       "https://docs.google.com/forms/d/1q78yuUMlMcCBqat6y_q6dfCsAPvwnwd50y4lrIvLbTQ",
   },
   {
     name: "Comsewogue High School",
     flowersUrl:
-      "https://docs.google.com/forms/d/1V_mBSL7HOEZ9Wd3Tc1v-fluX3dK2SxzyA9s1myKlAv8",
+      "https://docs.google.com/forms/d/e/1FAIpQLSfNB5EVO6tyjBoWnQOb5mPhfz3070fhV9z-v8oLvwcTnYKwrQ/viewform?usp=sharing&ouid=110434350721644737538",
     ornamentsUrl:
       "https://docs.google.com/forms/d/1v2sQh0siQoEAAZSXmK7agR52GLR8I0CysX4GJcTtg0g",
   },
@@ -180,6 +183,11 @@ export function parseOrderSchoolsCsv(csv: string): OrderSchool[] {
         "flower_url",
       ]);
 
+    const flowersGroup2Url = findCell(row, headers, [
+      "flowers_group_2_url",
+      "concert_flowers_group_2_url",
+    ]);
+
     const ornamentsUrl =
       findCell(row, headers, [
         "ornaments_url",
@@ -189,7 +197,7 @@ export function parseOrderSchoolsCsv(csv: string): OrderSchool[] {
         "ornament_url",
       ]);
 
-    const hasOrderUrls = Boolean(flowersUrl || ornamentsUrl);
+    const hasOrderUrls = Boolean(flowersUrl || flowersGroup2Url || ornamentsUrl);
     if (!hasOrderUrls) {
       return [];
     }
@@ -206,6 +214,12 @@ export function parseOrderSchoolsCsv(csv: string): OrderSchool[] {
         name,
         longTitle: coerceBoolean(longTitleCell),
         flowersUrl: flowersUrl || null,
+        flowersGroup2Url:
+          flowersGroup2Url ||
+          DEFAULT_ORDER_SCHOOLS.find(
+            (school) => school.name.toLowerCase() === name.trim().toLowerCase()
+          )?.flowersGroup2Url ||
+          null,
         ornamentsUrl: ornamentsUrl || null,
       },
     ];

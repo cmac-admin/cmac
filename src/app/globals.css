@@ -4437,6 +4437,33 @@ section[id],
   border-top: 0;
 }
 
+.flower-summary-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.8rem;
+}
+
+.flower-summary-actions .order-button {
+  width: auto;
+  padding: 0.7rem 1rem;
+}
+
+.flower-summary-actions button:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.flower-summary-warning {
+  color: #782d18;
+}
+
+.flower-summary-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+  gap: 1rem;
+}
+
 .order-buttons {
   margin-top: auto;
   display: grid;

@@ -76,7 +76,9 @@ export const SITE_PAGE_GROUPS: SitePageGroup[] = [
   {
     category: "Board Tools",
     pages: [
-      { path: "/snapshot-c2m0a2c3", label: "Snapshot Dashboard", description: "This page — event calendar and page list", status: "Hidden" },
+      { path: "/snapshot-c2m0a2c3", label: "Snapshot Dashboard", description: "Event calendar and board tools", status: "Hidden" },
+      { path: "/snapshot-c2m0a2c3/flower-orders", label: "Flower Order Summary", description: "Google sign-in required for order totals", status: "Hidden" },
+      { path: "/snapshot-c2m0a2c3/admin-site-map", label: "Admin Site Map", description: "Website page directory", status: "Hidden" },
     ],
   },
 ];
