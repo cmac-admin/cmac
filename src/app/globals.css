@@ -3123,6 +3123,13 @@ section[id],
   transform: translateY(-1px);
 }
 
+.scholarship-block .apply-btn:disabled {
+  cursor: not-allowed;
+  opacity: 0.7;
+  transform: none;
+  box-shadow: none;
+}
+
 .contact-form__actions {
   display: flex;
   flex-direction: column;

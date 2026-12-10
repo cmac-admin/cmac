@@ -1,8 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ContactPopupLink } from "@/components/ContactPopupLink";
-import { ScholarshipApplicationButton } from "@/components/ScholarshipApplicationButton";
-import { DEFAULT_FORM_LINKS, resolveFormLink } from "@/lib/site-data";
 import { getSchoolYearInfo } from "@/lib/school-year";
 
 export const metadata: Metadata = {
@@ -17,11 +15,9 @@ export const metadata: Metadata = {
   },
 };
 
-export default async function ScholarshipsPage() {
+export default function ScholarshipsPage() {
   const limitedSite = process.env.SITE_MODE === "coming-soon";
   const { label: schoolYearLabel, endYear } = getSchoolYearInfo();
-  const seniorScholarshipUrl = await resolveFormLink("senior-scholarship", DEFAULT_FORM_LINKS);
-  const summerScholarshipUrl = await resolveFormLink("summer-scholarship", DEFAULT_FORM_LINKS);
 
   return (
     <main className="subpage">
@@ -89,10 +85,9 @@ export default async function ScholarshipsPage() {
         </div>
 
         <div className="scholarship-actions">
-          <ScholarshipApplicationButton
-            href={seniorScholarshipUrl}
-            label="Apply for Senior Scholarship"
-          />
+          <button type="button" className="apply-btn" disabled>
+            APPLICATION OPENS SOON
+          </button>
           {limitedSite ? <a href="mailto:ComsewogueMusicandArts@gmail.com" className="text-link">CONTACT CMAC</a> : <ContactPopupLink className="text-link">CONTACT CMAC</ContactPopupLink>}
         </div>
       </section>
@@ -149,10 +144,9 @@ export default async function ScholarshipsPage() {
         </div>
 
         <div className="scholarship-actions">
-          <ScholarshipApplicationButton
-            href={summerScholarshipUrl}
-            label="Apply for Summer Study Scholarship"
-          />
+          <button type="button" className="apply-btn" disabled>
+            APPLICATION OPENS SOON
+          </button>
           {limitedSite ? <a href="mailto:ComsewogueMusicandArts@gmail.com" className="text-link">CONTACT CMAC</a> : <ContactPopupLink className="text-link">CONTACT CMAC</ContactPopupLink>}
         </div>
       </section>
