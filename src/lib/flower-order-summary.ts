@@ -1,9 +1,9 @@
 export const FLOWER_ORDER_SHEETS = [
-  { school: "Boyle Road Elementary", id: "1tf93jEe7P8bW912zj0v1F6_K8yPko6ce6s7e6m9qr-0" },
-  { school: "Terryville Road Elementary", id: "1HHnWN-GLAFMXhh7QqkEPQqwZi5xuLyAUvy-GdS_zeu4" },
-  { school: "JFK Middle School - Group 1", id: "1m6nO9EXOxaQPSwMB-OX8TgIRHQO4O9ks5rT6nbqBVSw" },
-  { school: "JFK Middle School - Group 2", id: "1BZcZFeTs-w9scVMXwVxIZ7gVV8FX93ickzrapu5QIy0" },
-  { school: "Comsewogue High School", id: "1Q4FpOPWs8v3hu5Q0gmhngYvNH-jzZI6vdazEZcwDBvQ" },
+  { school: "Boyle Road Elementary", id: "1tf93jEe7P8bW912zj0v1F6_K8yPko6ce6s7e6m9qr-0", show: { date: "2026-12-09", time: "6:30 PM", location: "JFK Middle School" } },
+  { school: "Terryville Road Elementary", id: "1HHnWN-GLAFMXhh7QqkEPQqwZi5xuLyAUvy-GdS_zeu4", show: { date: "2026-12-16", time: "6:30 PM", location: "CHS Auditorium" } },
+  { school: "JFK Middle School - Group 1", id: "1m6nO9EXOxaQPSwMB-OX8TgIRHQO4O9ks5rT6nbqBVSw", show: { date: "2026-12-14", time: "7:00 PM", location: "CHS Auditorium" } },
+  { school: "JFK Middle School - Group 2", id: "1BZcZFeTs-w9scVMXwVxIZ7gVV8FX93ickzrapu5QIy0", show: { date: "2026-12-17", time: "7:00 PM", location: "CHS Auditorium" } },
+  { school: "Comsewogue High School", id: "1Q4FpOPWs8v3hu5Q0gmhngYvNH-jzZI6vdazEZcwDBvQ", show: { date: "2026-12-15", time: "7:00 PM", location: "CHS Auditorium" } },
 ] as const;
 
 export const PRODUCTS = [

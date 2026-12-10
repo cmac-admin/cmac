@@ -4458,6 +4458,17 @@ section[id],
   color: #782d18;
 }
 
+.flower-show-details {
+  margin-top: 1.25rem;
+  padding-top: 0.8rem;
+  border-top: 1px solid #d8d2c7;
+}
+
+.flower-show-details p {
+  margin-bottom: 0;
+  line-height: 1.7;
+}
+
 .flower-summary-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
