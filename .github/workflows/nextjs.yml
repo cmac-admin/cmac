@@ -89,7 +89,9 @@ jobs:
           cp -R out/_next holding-out/
           mkdir -p holding-out/scholarships
           cp out/scholarships/*.html out/scholarships/*.txt holding-out/scholarships/
-          cp -R out/scholarships/__next.scholarships holding-out/scholarships/
+          if [ -d out/scholarships/__next.scholarships ]; then
+            cp -R out/scholarships/__next.scholarships holding-out/scholarships/
+          fi
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:
