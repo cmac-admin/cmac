@@ -4,6 +4,7 @@ import Script from "next/script";
 import { useState } from "react";
 import { fetchFlowerSummaries } from "@/lib/flower-order-google";
 import {
+  FLOWER_ORDER_SHEETS,
   localDate,
   parseHistory,
   PRODUCTS,
@@ -63,6 +64,7 @@ function difference(current: number, previous: number | undefined): string {
 
 function SummaryCard({ summary, previous }: { summary: SchoolSummary; previous?: SchoolSummary }) {
   const candyNames = Array.from(new Set([...Object.keys(summary.candy), ...Object.keys(previous?.candy ?? {})])).sort();
+  const show = FLOWER_ORDER_SHEETS.find((sheet) => sheet.school === summary.school)?.show;
   return (
     <article className="content-card">
       <h2>{summary.school}</h2>
@@ -79,6 +81,15 @@ function SummaryCard({ summary, previous }: { summary: SchoolSummary; previous?:
             <li key={name}><span>{name}</span><strong>{summary.candy[name] ?? 0}{difference(summary.candy[name] ?? 0, previous ? previous.candy[name] ?? 0 : undefined)}</strong></li>
           ))}
         </ul>
+      )}
+      {show && (
+        <div className="flower-show-details">
+          <h3>Winter concert</h3>
+          <p><strong>Date:</strong> {dateLabel(show.date)}<br />
+            <strong>Time:</strong> {show.time}<br />
+            <strong>Location:</strong> {show.location}
+          </p>
+        </div>
       )}
     </article>
   );
@@ -190,6 +201,7 @@ export default function FlowerOrdersPage() {
               {history.map((entry) => <option key={entry.date} value={entry.date}>{dateLabel(entry.date)}</option>)}
             </select>
             <p className="flower-summary-warning">A checked item without a quantity is counted as one. Free-text quantities or candy choices that cannot be interpreted are flagged for review; totals may be inaccurate until those orders are checked in the private response sheets.</p>
+            <p>Concert details are for the winter 2026 flower forms and do not update automatically.</p>
             {total(selected.schools).needsReview > 0 && <p className="flower-summary-warning"><strong>{total(selected.schools).needsReview} response(s) need review before purchasing.</strong></p>}
           </section>
           <SummaryCard summary={total(selected.schools)} previous={previousTotal} />

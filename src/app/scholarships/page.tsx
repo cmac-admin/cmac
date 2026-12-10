@@ -18,6 +18,7 @@ export const metadata: Metadata = {
 };
 
 export default async function ScholarshipsPage() {
+  const limitedSite = process.env.SITE_MODE === "coming-soon";
   const { label: schoolYearLabel, endYear } = getSchoolYearInfo();
   const seniorScholarshipUrl = await resolveFormLink("senior-scholarship", DEFAULT_FORM_LINKS);
   const summerScholarshipUrl = await resolveFormLink("summer-scholarship", DEFAULT_FORM_LINKS);
@@ -92,7 +93,7 @@ export default async function ScholarshipsPage() {
             href={seniorScholarshipUrl}
             label="Apply for Senior Scholarship"
           />
-          <ContactPopupLink className="text-link">CONTACT CMAC</ContactPopupLink>
+          {limitedSite ? <a href="mailto:ComsewogueMusicandArts@gmail.com" className="text-link">CONTACT CMAC</a> : <ContactPopupLink className="text-link">CONTACT CMAC</ContactPopupLink>}
         </div>
       </section>
 
@@ -152,7 +153,7 @@ export default async function ScholarshipsPage() {
             href={summerScholarshipUrl}
             label="Apply for Summer Study Scholarship"
           />
-          <ContactPopupLink className="text-link">CONTACT CMAC</ContactPopupLink>
+          {limitedSite ? <a href="mailto:ComsewogueMusicandArts@gmail.com" className="text-link">CONTACT CMAC</a> : <ContactPopupLink className="text-link">CONTACT CMAC</ContactPopupLink>}
         </div>
       </section>
 
@@ -160,9 +161,13 @@ export default async function ScholarshipsPage() {
         <h2>Questions?</h2>
         <p>We’re happy to help. Contact CMAC and we’ll answer your questions.</p>
         <div className="scholarship-actions" style={{ marginTop: "1rem" }}>
-          <Link href="/scholarships/feedback" className="text-link">
-            Scholarship & Grant Feedback Form
-          </Link>
+          {limitedSite ? (
+            <a href="mailto:ComsewogueMusicandArts@gmail.com" className="text-link">Email CMAC</a>
+          ) : (
+            <Link href="/scholarships/feedback" className="text-link">
+              Scholarship & Grant Feedback Form
+            </Link>
+          )}
         </div>
       </section>
     </main>

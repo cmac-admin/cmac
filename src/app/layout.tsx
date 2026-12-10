@@ -68,6 +68,36 @@ export default function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  if (process.env.SITE_MODE === "coming-soon") {
+    return (
+      <html lang="en">
+        <body className={`${bodyFont.variable} ${headingFont.variable}`}>
+          <a className="skip-link" href="#main-content">Skip to main content</a>
+          <div className="floating-logo">
+            <Image src="/cmac-logo.png" alt="CMAC logo" width={92} height={92} />
+          </div>
+          <header className="site-header">
+            <div className="masthead">
+              <div className="brand-block">
+                <p className="brand-text"><span className="brand-title">COMSEWOGUE MUSIC AND ARTS CORP.</span></p>
+              </div>
+            </div>
+            <nav className="menu-bar main-nav" aria-label="Primary">
+              {/* The holding page is standalone HTML, not a Next.js route. */}
+              {/* eslint-disable-next-line @next/next/no-html-link-for-pages */}
+              <a href="/">Home</a>
+              <a href="/scholarships/">Scholarships</a>
+            </nav>
+          </header>
+          <div id="main-content" tabIndex={-1}>{children}</div>
+          <footer className="site-footer">
+            <p className="site-footer__copyright">© Copyright Comsewogue Music and Arts. All Rights Reserved.</p>
+          </footer>
+        </body>
+      </html>
+    );
+  }
+
   const organizationJsonLd = {
     "@context": "https://schema.org",
     "@type": "NonprofitOrganization",
