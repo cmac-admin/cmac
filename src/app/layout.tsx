@@ -88,7 +88,7 @@ export default function RootLayout({
               <span className="main-nav__disabled" aria-disabled="true">Get Involved</span>
               <a href="/scholarships/">Scholarships</a>
               <span className="main-nav__disabled" aria-disabled="true">Teacher Grants</span>
-              <span className="main-nav__disabled" aria-disabled="true">Events</span>
+              <a href="/events/">Events</a>
               <span className="main-nav__disabled" aria-disabled="true">News</span>
               <span className="main-nav__disabled" aria-disabled="true">Sponsors</span>
             </nav>

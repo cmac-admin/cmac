@@ -98,6 +98,11 @@ jobs:
           if [ -d out/about/__next.about ]; then
             cp -R out/about/__next.about holding-out/about/
           fi
+          mkdir -p holding-out/events
+          cp out/events/*.html out/events/*.txt holding-out/events/
+          if [ -d out/events/__next.events ]; then
+            cp -R out/events/__next.events holding-out/events/
+          fi
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:
