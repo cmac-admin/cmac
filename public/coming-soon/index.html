@@ -35,6 +35,26 @@
         line-height: 1.4;
         text-transform: uppercase;
       }
+      .main-nav {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: clamp(0.8rem, 2vw, 1.8rem);
+        padding: 0.85rem 1rem;
+        border-top: 2px solid rgba(245, 209, 22, 0.7);
+        border-bottom: 2px solid rgba(245, 209, 22, 0.7);
+        background: #152a45;
+      }
+      .main-nav a, .main-nav span {
+        color: #f7f3eb;
+        font-size: 0.8rem;
+        font-weight: 700;
+        letter-spacing: 0.1em;
+        text-decoration: none;
+        text-transform: uppercase;
+      }
+      .main-nav span { color: rgba(247, 243, 235, 0.55); cursor: not-allowed; }
+      .main-nav a:hover, .main-nav a:focus-visible { color: #f5d116; }
       .hero {
         position: relative;
         min-height: min(52rem, calc(100vh - 8rem));
@@ -124,6 +144,39 @@
         text-decoration: none;
       }
       .scholarships-link:hover, .scholarships-link:focus-visible { background: #284b70; }
+      .site-link {
+        display: inline-block;
+        margin: 1.2rem 0.6rem 0 0;
+        padding: 0.8rem 1.2rem;
+        border: 1px solid #0f2037;
+        border-radius: 0.25rem;
+        color: #0f2037;
+        font-weight: 700;
+        text-decoration: none;
+      }
+      .site-link:hover, .site-link:focus-visible { background: #e8e1d4; }
+      .premier-sponsor {
+        margin-top: 1.4rem;
+        padding: 1rem;
+        border: 1px solid #d9a73f;
+        border-radius: 0.35rem;
+        background: #0f2037;
+        color: #f8f4eb;
+        text-align: center;
+      }
+      .premier-sponsor h2 {
+        margin: 0 0 0.9rem;
+        color: #f6d978;
+        font-family: Georgia, serif;
+        font-size: 1.4rem;
+      }
+      .premier-sponsor a {
+        display: block;
+        padding: 0.6rem;
+        border-radius: 0.25rem;
+        background: #fff;
+      }
+      .premier-sponsor img { display: block; width: 100%; height: auto; }
       footer { padding: 1.2rem; color: #e6d8b8; font-size: 0.8rem; text-align: center; }
       @media (max-width: 600px) {
         .hero { min-height: auto; padding: 2rem 1rem; }
@@ -141,6 +194,15 @@
       <img src="/cmac-logo.png" alt="CMAC logo">
       <p>Comsewogue Music and Arts Corp.</p>
     </header>
+    <nav class="main-nav" aria-label="Primary">
+      <a href="/about/">About</a>
+      <span aria-disabled="true">Get Involved</span>
+      <a href="/scholarships/">Scholarships</a>
+      <span aria-disabled="true">Teacher Grants</span>
+      <span aria-disabled="true">Events</span>
+      <span aria-disabled="true">News</span>
+      <span aria-disabled="true">Sponsors</span>
+    </nav>
     <main class="hero">
       <div class="slides" aria-hidden="true">
         <div class="slide"></div>
@@ -157,7 +219,14 @@
         <h1>NEW CMAC WEBSITE COMING SOON</h1>
         <p class="message">Celebrating the creativity and talent of students throughout the Comsewogue School District.</p>
         <a class="scholarships-link" href="/scholarships/">Explore Scholarships</a>
+        <a class="site-link" href="/about/">About CMAC</a>
         <div class="visual" aria-hidden="true"></div>
+        <section class="premier-sponsor" aria-labelledby="premier-sponsor-title">
+          <h2 id="premier-sponsor-title">Premier Sponsors</h2>
+          <a href="https://www.longislandbesthomes.com" target="_blank" rel="noopener noreferrer">
+            <img src="/team-perrone-realty-logo.png" alt="Team Perrone Realty">
+          </a>
+        </section>
       </article>
     </main>
     <footer>Comsewogue Music and Arts Corp.</footer>

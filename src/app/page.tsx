@@ -15,6 +15,7 @@ export const metadata: Metadata = {
 };
 
 export default function Home() {
+  const limitedSite = process.env.SITE_MODE === "coming-soon";
   return (
     <main className="home-page">
       <section className="hero">
@@ -72,18 +73,23 @@ export default function Home() {
       <aside className="premier-sponsor-spotlight" aria-labelledby="premier-sponsor-title">
         <div>
           <p className="premier-sponsor-spotlight__kicker">Our highest level of community support</p>
-          <h2 id="premier-sponsor-title">COMING SOON - PREMIER SPONSORS</h2>
+          <h2 id="premier-sponsor-title">Premier Sponsors</h2>
           <p className="premier-sponsor-spotlight__copy">
-            A place of honor for the partners helping Comsewogue students create,
-            perform, and thrive. Premier Community Supporters will be featured here.
+            Thank you to our first Premier Sponsor for helping Comsewogue students create, perform, and thrive.
           </p>
+          <a className="premier-sponsor-spotlight__sponsor" href="https://www.longislandbesthomes.com" target="_blank" rel="noopener noreferrer">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src="/team-perrone-realty-logo.png" alt="Team Perrone Realty" width="899" height="196" />
+          </a>
+          <p className="premier-sponsor-spotlight__copy">TEAM PERRONE REALTY</p>
         </div>
-        <Link
-          href="/get-involved#premier-community-supporter"
-          className="premier-sponsor-spotlight__link"
-        >
-          Become a Premier Supporter
-        </Link>
+        {limitedSite ? (
+          <a href="mailto:ComsewogueMusicandArts@gmail.com" className="premier-sponsor-spotlight__link">Contact CMAC</a>
+        ) : (
+          <Link href="/get-involved#premier-community-supporter" className="premier-sponsor-spotlight__link">
+            Become a Premier Supporter
+          </Link>
+        )}
       </aside>
 
       <section className="home-pathways" aria-label="Ways to support CMAC">

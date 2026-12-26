@@ -16,6 +16,7 @@ export const metadata: Metadata = {
 };
 
 export default async function AboutPage() {
+  const limitedSite = process.env.SITE_MODE === "coming-soon";
   const joinUrl = await resolveFormLink("membership", DEFAULT_FORM_LINKS);
 
   return (
@@ -28,11 +29,13 @@ export default async function AboutPage() {
       </section>
 
       <AboutImpactStats />
-      <p className="impact-stats__cta">
-        <Link href="/impact-coming-soon" className="text-link">
-          See our impact →
-        </Link>
-      </p>
+      {limitedSite ? (
+        <p className="impact-stats__cta">More impact details are coming soon.</p>
+      ) : (
+        <p className="impact-stats__cta">
+          <Link href="/impact-coming-soon" className="text-link">See our impact →</Link>
+        </p>
+      )}
 
       <section className="content-card">
         <h2>Our Mission</h2>
@@ -151,8 +154,13 @@ export default async function AboutPage() {
         <p className="board-callout">
           We are actively looking for new adult volunteers and student
           representatives to help lead CMAC into the future. If you are
-          interested in serving, please reach out or join through our
-          <Link href="/get-involved">Get Involved</Link> page.
+          interested in serving, please{" "}
+          {limitedSite ? (
+            <a href="mailto:ComsewogueMusicandArts@gmail.com">contact CMAC</a>
+          ) : (
+            <>reach out or join through our <Link href="/get-involved">Get Involved</Link> page</>
+          )}
+          .
         </p>
       </section>
 
