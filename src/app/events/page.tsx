@@ -15,6 +15,7 @@ export const metadata: Metadata = {
 };
 
 export default function EventsPage() {
+  const limitedSite = process.env.SITE_MODE === "coming-soon";
   return (
     <main className="subpage">
       <section className="subpage-hero">
@@ -25,11 +26,15 @@ export default function EventsPage() {
       </section>
 
       <section className="content-card">
-        <div className="cta-button-row events-page__cta">
-          <Link href="/order-here" className="apply-btn">
-            Pre-Order for Event
-          </Link>
-        </div>
+        {limitedSite ? (
+          <p>Online event pre-orders are coming soon.</p>
+        ) : (
+          <div className="cta-button-row events-page__cta">
+            <Link href="/order-here" className="apply-btn">
+              Pre-Order for Event
+            </Link>
+          </div>
+        )}
         <p className="muted-copy">
           At many events, families can purchase our handcrafted ornaments,
           fresh flower bouquets, and “Kisses for the Cast” items, with proceeds

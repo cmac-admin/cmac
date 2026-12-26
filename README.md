@@ -8,8 +8,9 @@ Keep Next.js `basePath` unset and use root-relative links and public asset URLs
 
 The Pages workflow can publish a temporary holding page while the complete site
 remains available in the local development server. `SITE_MODE: coming-soon` in
-`.github/workflows/nextjs.yml` publishes the holding page and the scholarship page,
-with their required assets. Preview the holding page locally at
+`.github/workflows/nextjs.yml` publishes the holding page, About, Scholarships,
+and Events pages, and Premier Sponsor recognition, with their required assets.
+The limited menu enables About, Scholarships, and Events. Preview the holding page locally at
 `/coming-soon/index.html`. Once approved,
 change `SITE_MODE` to `full` and deploy to publish the normal Next.js export.
 The holding deployment does not provide private online access to the full site.
