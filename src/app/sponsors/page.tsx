@@ -161,22 +161,22 @@ export default function SponsorsPage() {
         </div>
       </section>
       <aside className="premier-sponsor-sidebar" aria-labelledby="premier-sidebar-title">
-        <h2 id="premier-sidebar-title">Premier Community Sponsors</h2>
+        <h2 id="premier-sidebar-title">Premier Sponsors</h2>
         <div className="premier-sponsor-sidebar__logos">
-          {[1, 2].map((logo) => (
-            <Link
-              key={logo}
-              href="/sponsors/thank-you"
+            <a
+              href="https://www.longislandbesthomes.com"
               className="premier-sponsor-sidebar__logo"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Visit Team Perrone Realty"
             >
               <Image
-                src="/friends-of-cmac.svg"
-                alt="Friends of CMAC - view our sponsor thank-you page"
-                width={320}
-                height={320}
+                src="/team-perrone-realty-logo.png"
+                alt="Team Perrone Realty"
+                width={899}
+                height={196}
               />
-            </Link>
-          ))}
+            </a>
         </div>
       </aside>
     </main>

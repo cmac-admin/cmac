@@ -1,0 +1,40 @@
+.main-nav .main-nav__disabled {
+  position: relative;
+  color: rgba(247, 243, 235, 0.55);
+  cursor: not-allowed;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  font-size: clamp(0.74rem, 0.85vw, 0.89rem);
+  font-weight: 600;
+  text-shadow: 0 1px 6px rgba(8, 15, 27, 0.5);
+}
+
+.premier-sponsor-spotlight__sponsor {
+  display: block;
+  margin-top: 1rem;
+  padding: 0.75rem;
+  border-radius: 0.4rem;
+  background: #fff;
+}
+
+.premier-sponsor-spotlight__sponsor img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.premier-sponsor-sidebar__logo img {
+  max-height: 8rem;
+  object-fit: contain;
+  padding: 0.65rem;
+  background: #fff;
+}
+
+@media (max-width: 600px) {
+  .main-nav .main-nav__disabled {
+    width: 100%;
+    text-align: center;
+    font-size: 0.68rem;
+    letter-spacing: 0.08em;
+  }
+}

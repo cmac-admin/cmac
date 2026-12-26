@@ -5,6 +5,7 @@ import Script from "next/script";
 import { Merriweather, Source_Sans_3 } from "next/font/google";
 import { HeaderJoinButton } from "../components/HeaderJoinButton";
 import "./globals.css";
+import "./sponsor-highlights.css";
 
 const bodyFont = Source_Sans_3({
   subsets: ["latin"],
@@ -83,10 +84,13 @@ export default function RootLayout({
               </div>
             </div>
             <nav className="menu-bar main-nav" aria-label="Primary">
-              {/* The holding page is standalone HTML, not a Next.js route. */}
-              {/* eslint-disable-next-line @next/next/no-html-link-for-pages */}
-              <a href="/">Home</a>
+              <a href="/about/">About</a>
+              <span className="main-nav__disabled" aria-disabled="true">Get Involved</span>
               <a href="/scholarships/">Scholarships</a>
+              <span className="main-nav__disabled" aria-disabled="true">Teacher Grants</span>
+              <span className="main-nav__disabled" aria-disabled="true">Events</span>
+              <span className="main-nav__disabled" aria-disabled="true">News</span>
+              <span className="main-nav__disabled" aria-disabled="true">Sponsors</span>
             </nav>
           </header>
           <div id="main-content" tabIndex={-1}>{children}</div>

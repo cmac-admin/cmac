@@ -84,6 +84,7 @@ jobs:
           cp public/coming-soon/index.html holding-out/index.html
           cp public/cmac-logo.png public/cmac-favicon.png holding-out/
           cp public/cmac-social-preview.png holding-out/
+          cp public/team-perrone-realty-logo.png holding-out/
           cp out/favicon.ico holding-out/
           cp public/homepage-band.webp public/drama-stage.jpg public/homepage-art.webp public/homepage-orchestra.webp public/homepage-chorus.webp holding-out/
           cp -R out/_next holding-out/
@@ -91,6 +92,11 @@ jobs:
           cp out/scholarships/*.html out/scholarships/*.txt holding-out/scholarships/
           if [ -d out/scholarships/__next.scholarships ]; then
             cp -R out/scholarships/__next.scholarships holding-out/scholarships/
+          fi
+          mkdir -p holding-out/about
+          cp out/about/*.html out/about/*.txt holding-out/about/
+          if [ -d out/about/__next.about ]; then
+            cp -R out/about/__next.about holding-out/about/
           fi
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
