@@ -17,14 +17,33 @@
       .masthead {
         display: flex;
         align-items: center;
-        gap: 1.15rem;
-        padding: 1rem clamp(1.25rem, 5vw, 4.5rem);
+        min-height: 5.6rem;
+        padding: 1rem 1rem 1rem 11.45rem;
         border-bottom: 1px solid rgba(201, 167, 90, 0.4);
         background: #0f2037;
       }
-      .masthead img {
-        width: clamp(4.5rem, 8vw, 6rem);
-        height: auto;
+      .floating-logo {
+        position: fixed;
+        top: 0.35rem;
+        left: 0.8rem;
+        z-index: 120;
+        display: grid;
+        place-items: center;
+        width: 8.25rem;
+        height: 8.25rem;
+        border: 3px solid #f5d116;
+        border-radius: 999px;
+        padding: 0.2rem;
+        background: #173b63;
+        box-shadow: 0 0 0 2px rgba(23, 59, 99, 0.2), 0 8px 16px rgba(9, 23, 39, 0.22);
+      }
+      .floating-logo img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: center;
+        border-radius: 999px;
+        background: #173b63;
       }
       .masthead p {
         margin: 0;
@@ -40,7 +59,7 @@
         flex-wrap: wrap;
         justify-content: center;
         gap: clamp(0.8rem, 2vw, 1.8rem);
-        padding: 0.85rem 1rem;
+        padding: 0.85rem 1rem 0.85rem 11.45rem;
         border-top: 2px solid rgba(245, 209, 22, 0.7);
         border-bottom: 2px solid rgba(245, 209, 22, 0.7);
         background: #152a45;
@@ -170,6 +189,10 @@
       }
       .premier-sponsor img { display: block; width: 100%; height: auto; }
       footer { padding: 1.2rem; color: #e6d8b8; font-size: 0.8rem; text-align: center; }
+      @media (max-width: 760px) {
+        .floating-logo { top: 0.2rem; left: 0.45rem; width: 6.2rem; height: 6.2rem; }
+        .masthead, .main-nav { padding-left: 7.45rem; }
+      }
       @media (max-width: 600px) {
         .hero { min-height: auto; padding: 2rem 1rem; }
         .visual { min-height: 10rem; }
@@ -182,8 +205,10 @@
     </style>
   </head>
   <body>
+    <div class="floating-logo">
+      <img src="/cmac-logo.png" alt="CMAC logo">
+    </div>
     <header class="masthead">
-      <img src="/cmac-logo-transparent.png" alt="CMAC logo">
       <p>Comsewogue Music and Arts Corp.</p>
     </header>
     <nav class="main-nav" aria-label="Primary">
