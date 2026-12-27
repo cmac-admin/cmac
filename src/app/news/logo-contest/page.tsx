@@ -15,6 +15,7 @@ export const metadata: Metadata = {
 };
 
 export default function LogoContestStoryPage() {
+  const limitedSite = process.env.SITE_MODE === "coming-soon";
   return (
     <main className="subpage">
       <section className="subpage-hero">
@@ -31,26 +32,30 @@ export default function LogoContestStoryPage() {
           poster contest with our logo.
         </p>
 
-        <div className="news-images story-images">
-          <Image
-            src="https://www.comsewoguemusicandarts.org/wp-content/uploads/2025/03/IMG_1099-Geana-Ottenwalder.jpeg"
-            alt="Logo contest winner Geana Ottenwalder"
-            width={1200}
-            height={900}
-          />
-          <Image
-            src="https://www.comsewoguemusicandarts.org/wp-content/uploads/2025/03/CMAC-logo.jpg"
-            alt="Winning CMAC logo graphic"
-            width={1200}
-            height={900}
-          />
-          <Image
-            src="https://www.comsewoguemusicandarts.org/wp-content/uploads/2025/03/Winning-Poster-1.jpg"
-            alt="Winning poster featuring the CMAC logo"
-            width={1200}
-            height={900}
-          />
-        </div>
+        {limitedSite ? (
+          <p className="muted-copy">The original contest images are currently unavailable.</p>
+        ) : (
+          <div className="news-images story-images">
+            <Image
+              src="https://www.comsewoguemusicandarts.org/wp-content/uploads/2025/03/IMG_1099-Geana-Ottenwalder.jpeg"
+              alt="Logo contest winner Geana Ottenwalder"
+              width={1200}
+              height={900}
+            />
+            <Image
+              src="https://www.comsewoguemusicandarts.org/wp-content/uploads/2025/03/CMAC-logo.jpg"
+              alt="Winning CMAC logo graphic"
+              width={1200}
+              height={900}
+            />
+            <Image
+              src="https://www.comsewoguemusicandarts.org/wp-content/uploads/2025/03/Winning-Poster-1.jpg"
+              alt="Winning poster featuring the CMAC logo"
+              width={1200}
+              height={900}
+            />
+          </div>
+        )}
 
         <p className="subpage-link">
           <Link href="/news">← Back to News</Link>

@@ -16,6 +16,7 @@ export const metadata: Metadata = {
 };
 
 export default async function TeacherGrantsPage() {
+  const limitedSite = process.env.SITE_MODE === "coming-soon";
   const { label: schoolYearLabel, endYear } = getSchoolYearInfo();
   const teacherGrantUrl = await resolveFormLink("teacher-grant", DEFAULT_FORM_LINKS);
   const grantWinners = [
@@ -109,7 +110,11 @@ export default async function TeacherGrantsPage() {
             >
               Apply for Teacher Grant
             </a>
-            <ContactPopupLink className="text-link">CONTACT CMAC</ContactPopupLink>
+            {limitedSite ? (
+              <a href="mailto:ComsewogueMusicandArts@gmail.com" className="text-link">CONTACT CMAC</a>
+            ) : (
+              <ContactPopupLink className="text-link">CONTACT CMAC</ContactPopupLink>
+            )}
           </div>
         </section>
       </div>

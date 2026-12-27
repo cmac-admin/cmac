@@ -103,6 +103,8 @@ jobs:
           if [ -d out/events/__next.events ]; then
             cp -R out/events/__next.events holding-out/events/
           fi
+          cp -R out/teacher-grants holding-out/teacher-grants
+          cp -R out/news holding-out/news
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:
