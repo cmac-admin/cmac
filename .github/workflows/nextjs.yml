@@ -82,7 +82,7 @@ jobs:
         run: |
           mkdir holding-out
           cp public/coming-soon/index.html holding-out/index.html
-          cp public/cmac-logo.png public/cmac-favicon.png holding-out/
+          cp public/cmac-logo.png public/cmac-logo-transparent.png public/cmac-favicon.png holding-out/
           cp public/cmac-social-preview.png holding-out/
           cp public/team-perrone-realty-logo.png holding-out/
           cp out/favicon.ico holding-out/
