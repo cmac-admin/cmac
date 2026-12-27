@@ -29,9 +29,7 @@ export default async function AboutPage() {
       </section>
 
       <AboutImpactStats />
-      {limitedSite ? (
-        <p className="impact-stats__cta">More impact details are coming soon.</p>
-      ) : (
+      {!limitedSite && (
         <p className="impact-stats__cta">
           <Link href="/impact-coming-soon" className="text-link">See our impact →</Link>
         </p>
