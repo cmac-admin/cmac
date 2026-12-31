@@ -105,7 +105,6 @@ jobs:
             cp -R out/events/__next.events holding-out/events/
           fi
           cp -R out/teacher-grants holding-out/teacher-grants
-          cp -R out/our-impact holding-out/our-impact
           cp -R out/news holding-out/news
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
